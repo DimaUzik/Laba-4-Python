@@ -1,200 +1,191 @@
+# Лабораторна робота №4. Обробка рядків та регулярні вирази
+# Варіант: 13
+# ПІБ: Юзков Дмитро Олександрович, група КН-25-2
+
 import re
 from collections import Counter
 
-# === Функції для базових операцій з рядками ===
 
+# Базові операції з рядками
 def find_substring(text, substring):
-    """
-    Пошук підрядка в тексті.
-    Повертає індекс першого входження або -1, якщо підрядок не знайдено.
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Повертає індекс першого входження підрядка або -1."""
+    return text.find(substring)
+
 
 def replace_substring(text, old, new):
-    """
-    Заміна підрядка в тексті.
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Замінює підрядок у тексті."""
+    return text.replace(old, new)
+
 
 def split_text(text, delimiter=' '):
-    """
-    Розділення тексту за роздільником.
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Розділяє текст за роздільником."""
+    return text.split(delimiter)
+
 
 def format_string_f(name, age):
-    """
-    Форматування рядка з використанням f-string.
-    Приклад: "Мене звати [name] і мені [age] років."
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Форматує рядок через f-string."""
+    return f"Мене звати {name} і мені {age} років."
+
 
 def format_string_method(name, age):
-    """
-    Форматування рядка з використанням методу .format().
-    Приклад: "Мене звати [name] і мені [age] років."
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Форматує рядок через метод .format()."""
+    return "Мене звати {} і мені {} років.".format(name, age)
 
-# === Функції для роботи з регулярними виразами ===
 
+# Регулярні вирази
 def extract_emails(text):
-    """
-    Витяг email адрес з тексту.
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Витягує email адреси з тексту."""
+    return re.findall(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b', text)
+
 
 def validate_phone_number(number):
-    """
-    Валідація українського телефонного номера.
-    Формат: +380xxxxxxxxx
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Перевіряє український номер у форматі +380xxxxxxxxx."""
+    return bool(re.fullmatch(r'\+380\d{9}', number))
+
 
 def extract_hashtags(text):
-    """
-    Витяг хештегів з тексту.
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Витягує хештеги з тексту."""
+    return re.findall(r'#\w+', text)
+
 
 def extract_mentions(text):
-    """
-    Витяг згадувань користувачів з тексту (напр. @user).
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Витягує згадування користувачів (@user)."""
+    return re.findall(r'@\w+', text)
 
-# === Функції для аналізу тексту ===
 
+# Аналіз тексту
 def count_words(text):
-    """
-    Підрахунок кількості слів у тексті.
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Рахує слова в тексті."""
+    return len(re.findall(r'\w+', text))
+
 
 def count_sentences(text):
-    """
-    Підрахунок кількості речень у тексті.
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Рахує речення в тексті."""
+    return len(re.findall(r'[.!?]+(?:\s|$)', text))
+
 
 def word_frequency(text):
-    """
-    Підрахунок частоти слів у тексті.
-    Повертає об'єкт Counter.
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Рахує частоту слів і повертає Counter."""
+    return Counter(re.findall(r'\w+', text.lower()))
+
 
 def analyze_text(text):
-    """
-    Комплексний аналіз тексту.
-    Повертає словник з результатами аналізу.
-    """
-    # TODO: Реалізуйте цю функцію, викликаючи інші ваші функції.
-    # Приклад результату:
-    # {
-    #     'word_count': ...,
-    #     'sentence_count': ...,
-    #     'word_frequency': [...],
-    #     'emails': [...],
-    #     ...
-    # }
-    return {}
+    """Робить комплексний аналіз тексту."""
+    return {
+        'word_count': count_words(text),
+        'sentence_count': count_sentences(text),
+        'word_frequency': word_frequency(text).most_common(5),
+        'emails': extract_emails(text),
+        'hashtags': extract_hashtags(text),
+        'mentions': extract_mentions(text),
+    }
+
 
 def format_analysis_results(results):
-    """
-    Форматування результатів аналізу для зручного виведення.
-    """
-    # TODO: Реалізуйте функцію
-    output = "Результати аналізу тексту:\n"
-    # Додайте форматування для кожного елементу в `results`
-    return output
+    """Форматує результати аналізу для виведення."""
+    lines = ["Результати аналізу тексту:", "",
+             f"Кількість слів: {results['word_count']}",
+             f"Кількість речень: {results['sentence_count']}", "",
+             "Топ-5 найчастіших слів:"]
+    lines += [f"  {word}: {count}" for word, count in results['word_frequency']]
+    lines += ["",
+              f"Email адреси: {', '.join(results['emails']) or 'не знайдено'}",
+              f"Хештеги: {', '.join(results['hashtags']) or 'не знайдено'}",
+              f"Згадування: {', '.join(results['mentions']) or 'не знайдено'}"]
+    return "\n".join(lines)
 
-# === Функція для вилучення даних за варіантом ===
 
+# Дані за варіантом
 def extract_variant_data(text, variant_pattern):
-    """
-    Вилучає дані з тексту за допомогою патерну, специфічного для варіанту.
-    """
-    # TODO: Реалізуйте функцію
-    pass
+    """Знаходить усі збіги патерну в тексті."""
+    return re.findall(variant_pattern, text)
 
-# === Головна частина програми ===
 
+def extract_crypto_names(text):
+    """Витягує назви крипто-валют, наприклад NTCoin."""
+    return extract_variant_data(text, r'\b[A-Z]{2,}[A-Za-z]*Coin\b')
+
+
+def extract_temperatures(text):
+    """Витягує температуру в градусах Цельсія."""
+    return [float(t) for t in extract_variant_data(text, r'([+-]?\d+(?:\.\d+)?)\s*°C')]
+
+
+def extract_humidity(text):
+    """Витягує вологість у відсотках."""
+    return [float(h) for h in extract_variant_data(text, r'вологість\s+(\d+(?:\.\d+)?)\s*%')]
+
+
+def extract_wind_speed(text):
+    """Витягує швидкість вітру і переводить її в м/с."""
+    result = []
+    for value, unit in extract_variant_data(text, r'вітер\s+(\d+(?:\.\d+)?)\s*(м/с|км/год)'):
+        result.append(round(float(value) / 3.6, 1) if unit == 'км/год' else float(value))
+    return result
+
+
+def format_weather_report(text):
+    """Формує підсумок за погодними даними."""
+    temps = extract_temperatures(text)
+    humidity = extract_humidity(text)
+    wind = extract_wind_speed(text)
+    return "\n".join([
+        f"Температури: {temps}",
+        f"Мінімум, максимум: {min(temps)}°C, {max(temps)}°C",
+        f"Вологість, %: {humidity} (середня {sum(humidity) / len(humidity):.1f})",
+        f"Вітер, м/с: {wind} (середній {sum(wind) / len(wind):.1f})",
+    ])
+
+
+# Головна частина
 def read_file_content(filepath):
-    """
-    Читає вміст файлу.
-    """
+    """Читає вміст файлу."""
     try:
         with open(filepath, 'r', encoding='utf-8') as file:
             return file.read()
     except FileNotFoundError:
-        print(f"Помилка: Файл не знайдено за шляхом {filepath}")
+        print(f"Помилка: файл не знайдено за шляхом {filepath}")
         return None
 
+
 def main():
-    """
-    Головна функція, що керує виконанням програми.
-    """
     print("Ласкаво просимо до аналізатора тексту!")
-
-    # Шлях до файлу з текстом
-    text_filepath = 'src/data/neoterra_text.txt'
-
-    # Читання тексту з файлу
-    text_to_analyze = read_file_content(text_filepath)
-    if not text_to_analyze:
-        return # Завершити, якщо файл не прочитано
+    text_to_analyze = read_file_content('src/data/neoterra_text.txt')
+    weather_text = read_file_content('src/data/weather_report.txt')
+    if not text_to_analyze or not weather_text:
+        return
 
     while True:
         try:
             print("\nОберіть опцію:")
             print("1. Аналіз тексту 'NeoTerra 3000'")
             print("2. Валідація телефонного номера")
-            print("3. Вилучення даних за варіантом")
-            print("4. Вихід")
+            print("3. Вилучення назви крипто-валюти")
+            print("4. Обробка погодних даних")
+            print("5. Вихід")
             choice = input("Ваш вибір: ")
 
             if choice == '1':
-                results = analyze_text(text_to_analyze)
-                print(format_analysis_results(results))
-
+                print(format_analysis_results(analyze_text(text_to_analyze)))
             elif choice == '2':
                 phone = input("Введіть номер телефону для валідації: ")
-                if validate_phone_number(phone):
-                    print("Номер телефону валідний.")
-                else:
-                    print("Номер телефону невалідний.")
-
+                print("Номер телефону валідний." if validate_phone_number(phone)
+                      else "Номер телефону невалідний.")
             elif choice == '3':
-                variant = input("Введіть номер вашого варіанту (1-30): ")
-                # TODO: Визначте патерн для вашого варіанту
-                # Наприклад, для варіанту 1 (квантові комп'ютери):
-                # pattern = r'\b[A-Z]{2}-\d{4}\b'
-                # variant_data = extract_variant_data(text_to_analyze, pattern)
-                # print(f"Знайдені дані: {variant_data}")
-                print("Цю частину необхідно реалізувати самостійно згідно вашого варіанту.")
-
+                names = extract_crypto_names(text_to_analyze)
+                print(f"Знайдені крипто-валюти: {', '.join(names) or 'не знайдено'}")
             elif choice == '4':
+                print(format_weather_report(weather_text))
+            elif choice == '5':
                 print("Дякуємо за використання аналізатора!")
                 break
-
             else:
                 print("Невірний вибір. Спробуйте ще раз.")
-
+        except (KeyboardInterrupt, EOFError):
+            break
         except Exception as e:
             print(f"Виникла помилка: {e}")
+
 
 if __name__ == '__main__':
     main()
